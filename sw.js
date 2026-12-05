@@ -1,5 +1,6 @@
 'use strict';
 
+// Bump this on EVERY change to any cached file, or visitors keep the old version.
 const CACHE_NAME = 'counter-card-v1';
 const ASSETS = [
   './',
@@ -57,10 +58,13 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(isBaseWithoutSlash ? INDEX_URL : url.href).then((cached) => {
       if (cached) return cached;
-      if (event.request.mode === 'navigate') {
-        return caches.match(INDEX_URL);
-      }
-      return new Response('Offline', { status: 503, statusText: 'Offline' });
+      // Not cached yet: try the network (same-origin app file only), then fall back.
+      return fetch(event.request).catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match(INDEX_URL);
+        }
+        return new Response('Offline', { status: 503, statusText: 'Offline' });
+      });
     })
   );
 });

@@ -8,7 +8,7 @@
 - **No outbound request APIs in runtime code**: do not add outbound network calls, beacons, sockets, or third-party URLs in runtime files (everything outside `tests/` and `docs/`), apart from the seller's own links placed in QR codes and plain links in `support.html`.
 - **Vendored QR library**: QR generation runs locally in the browser using the vendored MIT-licensed `qrcode-generator` library in `vendor/` alongside `vendor/LICENSE`.
 - **Local storage only**: form entries are saved only in the browser's `localStorage`, and the "Clear my details" button must wipe them completely. Uploaded Zelle QR images are read locally with `FileReader` and never leave the device.
-- **Offline support**: keep `manifest.webmanifest` and `sw.js` up to date so the app works offline after the first visit.
+- **Offline support**: keep `manifest.webmanifest` and `sw.js` up to date so the app works offline after the first visit. Bump `CACHE_NAME` in `sw.js` on every change to any cached file, or returning visitors keep the old version.
 
 ### Content, Branding & Security
 - **No secrets or personal details**: never commit API keys, passwords, tokens, or personal contact details anywhere in the repository.
