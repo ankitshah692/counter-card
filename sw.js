@@ -1,7 +1,7 @@
 'use strict';
 
 // Bump this on EVERY change to any cached file, or visitors keep the old version.
-const CACHE_NAME = 'counter-card-v1';
+const CACHE_NAME = 'counter-card-v2';
 const ASSETS = [
   './',
   './index.html',
