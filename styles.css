@@ -1102,20 +1102,35 @@ a:hover {
     page-break-before: avoid !important;
   }
 
-  /* 0.05in / 1mm safety margin prevents sub-pixel rounding from spilling onto page 2 */
+  /*
+   * Fit inside the printable area of every browser, not the raw paper size.
+   * iOS Safari ignores "@page { margin: 0 }" and adds its own ~0.6in margins
+   * (with URL/date header and footer), so a full 8.5in x 11in sheet was
+   * clipped on the right and pushed the footer onto page 2.
+   * We ask for 0.75in page margins (app.js keeps @page in sync) and zoom the
+   * sheet so it fits a 0.75in-margin box on every paper size. zoom (unlike
+   * transform) shrinks the layout box too, so nothing overflows the page.
+   * Smallest QR (48mm) prints at ~39mm, still above the 38mm / 1.5in floor.
+   */
   .sign-sheet.size-letter {
     width: 8.5in !important;
-    height: 10.95in !important;
+    height: 11in !important;
+    zoom: 0.82; /* 7in x 9.02in, fits 8.5x11 minus 0.75in margins */
+    margin: 0 auto !important;
   }
 
   .sign-sheet.size-a4 {
     width: 210mm !important;
-    height: 296mm !important;
+    height: 297mm !important;
+    zoom: 0.81; /* 170mm x 240.6mm, fits A4 minus 19mm margins */
+    margin: 0 auto !important;
   }
 
   .sign-sheet.size-half-letter {
     width: 11in !important;
-    height: 8.45in !important;
+    height: 8.5in !important;
+    zoom: 0.82; /* 9.02in x 6.97in, fits 11x8.5 minus 0.75in margins */
+    margin: 0 auto !important;
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
   }
