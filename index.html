@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create one clean, printable QR counter sign for Venmo, Cash App, PayPal, Zelle, Google Reviews, and Wi-Fi. Free, private, works offline.">
+  <meta name="theme-color" content="#0f3d3e">
+  <title>Counter Card — Free Printable QR Sign for Your Counter</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <style id="print-page-style">@page { size: 8.5in 11in; margin: 0; }</style>
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-block">
+        <h1 class="app-title">Counter Card</h1>
+        <p class="app-tagline">One tidy printable QR sign for your counter. Free, private, works offline.</p>
+      </div>
+      <nav class="app-nav" aria-label="Site links">
+        <a href="#preview-section" class="nav-link nav-jump-preview">Preview</a>
+        <a href="./privacy.html" class="nav-link">Privacy</a>
+        <a href="./support.html" class="nav-link">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="form-panel no-print" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="panel-heading">Your counter details</h2>
+      <p class="panel-intro">Fill in only what you use — empty fields stay hidden on the sign. Static QR codes point straight to your own links and never expire.</p>
+
+      <form id="sign-form" novalidate>
+        <fieldset class="form-section">
+          <legend>Business header</legend>
+
+          <div class="field">
+            <label for="business-name">Business name <span class="required-mark" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+            <input type="text" id="business-name" name="businessName" required maxlength="80" autocomplete="organization" placeholder="e.g. Sunnyvale Bakery">
+            <p class="field-error" id="business-name-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="subtitle">Short line under title</label>
+            <input type="text" id="subtitle" name="subtitle" maxlength="100" value="Scan to pay. Thank you!" placeholder="Scan to pay. Thank you!">
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Payment apps</legend>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="venmo">Venmo username</label>
+              <input type="text" id="venmo" name="venmo" maxlength="60" placeholder="@yourshop" inputmode="text" autocapitalize="off" spellcheck="false">
+              <p class="field-hint">Links to venmo.com/u/username</p>
+            </div>
+
+            <div class="field">
+              <label for="cash-app">Cash App $cashtag</label>
+              <input type="text" id="cash-app" name="cashApp" maxlength="60" placeholder="$yourshop" inputmode="text" autocapitalize="off" spellcheck="false">
+              <p class="field-hint">Links to cash.app/$cashtag</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="paypal">PayPal.Me name</label>
+            <input type="text" id="paypal" name="paypal" maxlength="60" placeholder="yourshop" inputmode="text" autocapitalize="off" spellcheck="false">
+            <p class="field-hint">Links to paypal.me/name</p>
+          </div>
+
+          <div class="subsection">
+            <div class="field">
+              <label for="zelle">Zelle email or US phone</label>
+              <input type="text" id="zelle" name="zelle" maxlength="80" placeholder="pay@yourshop.example or (555) 010-1234" autocomplete="off">
+              <p class="field-hint">Shown as text only (Zelle has no public link).</p>
+            </div>
+
+            <div class="field">
+              <label for="zelle-qr-file">Zelle QR image from your bank app (optional)</label>
+              <div class="file-row">
+                <input type="file" id="zelle-qr-file" name="zelleQrFile" accept="image/*">
+                <button type="button" id="btn-remove-zelle-img" class="btn btn-small btn-secondary" hidden>Remove image</button>
+              </div>
+              <p class="field-hint" id="zelle-img-status">Read on this device only. Never uploaded.</p>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="field-grid">
+              <div class="field">
+                <label for="other-payment-label">Other payment label</label>
+                <input type="text" id="other-payment-label" name="otherPaymentLabel" maxlength="40" placeholder="e.g. Square or Stripe">
+              </div>
+              <div class="field">
+                <label for="other-payment-url">Other payment URL</label>
+                <input type="url" id="other-payment-url" name="otherPaymentUrl" maxlength="300" placeholder="https://square.link/..." autocapitalize="off" spellcheck="false">
+                <p class="field-error" id="other-payment-url-error" role="alert"></p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Google reviews &amp; Wi-Fi</legend>
+
+          <div class="field">
+            <label for="google-review-url">Google review link</label>
+            <input type="url" id="google-review-url" name="googleReviewUrl" maxlength="300" placeholder="https://g.page/r/.../review" autocapitalize="off" spellcheck="false">
+            <p class="field-hint">Find it in Google Business Profile &rarr; Home &rarr; Ask for reviews.</p>
+            <p class="field-error" id="google-review-url-error" role="alert"></p>
+          </div>
+
+          <div class="subsection">
+            <div class="field-grid">
+              <div class="field">
+                <label for="wifi-ssid">Wi-Fi network name (SSID)</label>
+                <input type="text" id="wifi-ssid" name="wifiSsid" maxlength="64" placeholder="ShopGuestWiFi" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wifi-password">Wi-Fi password</label>
+                <input type="text" id="wifi-password" name="wifiPassword" maxlength="64" placeholder="Guest password" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-grid field-grid-align">
+              <div class="field">
+                <label for="wifi-security">Wi-Fi security</label>
+                <select id="wifi-security" name="wifiSecurity">
+                  <option value="WPA" selected>WPA / WPA2</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (open network)</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <input type="checkbox" id="wifi-hidden" name="wifiHidden">
+                <label for="wifi-hidden">Hidden network</label>
+              </div>
+            </div>
+
+            <p class="notice-box">Note: Your Wi-Fi password will be printed on the sign.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Shop &amp; social links (up to 2)</legend>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="extra-link-1-label">Link 1 label</label>
+              <input type="text" id="extra-link-1-label" name="extraLink1Label" maxlength="40" placeholder="e.g. Instagram">
+            </div>
+            <div class="field">
+              <label for="extra-link-1-url">Link 1 URL</label>
+              <input type="url" id="extra-link-1-url" name="extraLink1Url" maxlength="300" placeholder="https://instagram.com/yourshop" autocapitalize="off" spellcheck="false">
+              <p class="field-error" id="extra-link-1-url-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="extra-link-2-label">Link 2 label</label>
+              <input type="text" id="extra-link-2-label" name="extraLink2Label" maxlength="40" placeholder="e.g. Etsy Shop">
+            </div>
+            <div class="field">
+              <label for="extra-link-2-url">Link 2 URL</label>
+              <input type="url" id="extra-link-2-url" name="extraLink2Url" maxlength="300" placeholder="https://yourshop.etsy.com" autocapitalize="off" spellcheck="false">
+              <p class="field-error" id="extra-link-2-url-error" role="alert"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Sign size &amp; theme</legend>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="sign-size">Paper size</label>
+              <select id="sign-size" name="size">
+                <option value="letter" selected>US Letter full page (8.5 &times; 11 in)</option>
+                <option value="a4">A4 full page (210 &times; 297 mm)</option>
+                <option value="half-letter">Half-letter (2 signs on 1 Letter page)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sign-theme">Theme</label>
+              <select id="sign-theme" name="theme">
+                <option value="light" selected>Light</option>
+                <option value="cream">Dark on cream</option>
+                <option value="bold">Bold color band</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field checkbox-field">
+            <input type="checkbox" id="show-footer" name="showFooter" checked>
+            <label for="show-footer">Show small footer (&ldquo;Made free with Counter Card&rdquo;)</label>
+          </div>
+        </fieldset>
+
+        <div class="form-bottom-actions">
+          <button type="button" id="btn-clear" class="btn btn-danger">Clear my details</button>
+          <span id="save-status" class="save-status" aria-live="polite">Saved only in this browser.</span>
+        </div>
+      </form>
+    </section>
+
+    <section id="preview-section" class="preview-panel" aria-labelledby="preview-heading">
+      <div class="preview-toolbar no-print">
+        <div class="preview-toolbar-head">
+          <h2 id="preview-heading" class="panel-heading">Live sign preview</h2>
+          <p id="preview-meta" class="preview-meta">US Letter &bull; 1 page</p>
+        </div>
+        <div class="action-buttons">
+          <button type="button" id="btn-print" class="btn btn-primary">Print</button>
+          <button type="button" id="btn-download" class="btn btn-secondary">Download PNG (300 dpi)</button>
+        </div>
+        <p id="action-feedback" class="action-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="preview-stage" class="preview-stage">
+        <div id="preview-scaler" class="preview-scaler">
+          <div id="sign-sheet" class="sign-sheet size-letter theme-light" aria-label="Printable counter sign preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>Counter Card runs entirely in your browser &mdash; no accounts, no tracking, no network requests. <a href="./privacy.html">Privacy</a> &middot; <a href="./support.html">Support</a></p>
+  </footer>
+
+  <script src="./vendor/qrcode.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

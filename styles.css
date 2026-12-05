@@ -1,0 +1,1122 @@
+:root {
+  --bg-page: #f4f3ef;
+  --bg-card: #ffffff;
+  --bg-subtle: #eceae3;
+  --ink-primary: #141920;
+  --ink-secondary: #3f4954;
+  --border-subtle: #d5d8de;
+  --border-input: #7c8794;
+  --accent: #0f3d3e;
+  --accent-hover: #0a2b2c;
+  --accent-tint: #ebf3f2;
+  --danger: #991b1b;
+  --danger-bg: #fef2f2;
+  --notice-bg: #fef8e8;
+  --notice-ink: #6b3b09;
+  --notice-border: #c97a16;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --shadow-card: 0 1px 3px rgba(20, 25, 32, 0.07), 0 1px 2px rgba(20, 25, 32, 0.04);
+  --shadow-sheet: 0 12px 32px rgba(20, 25, 32, 0.14), 0 2px 6px rgba(20, 25, 32, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  background: var(--bg-page);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.app-header {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.brand-block {
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.app-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-tagline {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: var(--accent-tint);
+}
+
+.nav-jump-preview {
+  background: var(--accent-tint);
+}
+
+@media (min-width: 960px) {
+  .nav-jump-preview {
+    display: none;
+  }
+}
+
+/* Main workspace */
+.workspace {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .workspace {
+    padding: 24px 24px 48px;
+    grid-template-columns: minmax(360px, 470px) minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+/* Form panel */
+.form-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .form-panel {
+    padding: 24px;
+  }
+}
+
+.panel-heading {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.panel-intro {
+  margin: 6px 0 18px;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.form-section {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 16px 0 0;
+  padding: 14px 0 4px;
+  min-width: 0;
+}
+
+.form-section:first-of-type {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 4px;
+}
+
+.form-section legend {
+  padding: 0 10px 0 0;
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.subsection {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .field-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field-grid-align {
+  align-items: end;
+}
+
+.field {
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.field-grid .field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.required-mark {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.field input[type="text"],
+.field input[type="url"],
+.field select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  background: #ffffff;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input[type="text"]:focus,
+.field input[type="url"]:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.16);
+  outline: none;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--danger);
+  background: #fffafa;
+}
+
+.field input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.checkbox-field label {
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.field-hint {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--danger);
+  min-height: 0;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.notice-box {
+  margin: 4px 0 0;
+  padding: 9px 12px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--notice-ink);
+  background: var(--notice-bg);
+  border-left: 3px solid var(--notice-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 650;
+  line-height: 1.25;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-tint);
+}
+
+.btn-danger {
+  background: #ffffff;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger-bg);
+}
+
+.btn-small {
+  padding: 6px 11px;
+  font-size: 0.84rem;
+}
+
+.form-bottom-actions {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.save-status {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+/* Preview panel */
+.preview-panel {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .preview-panel {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.preview-toolbar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.preview-toolbar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+
+.preview-meta {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.action-buttons .btn {
+  flex: 1 1 150px;
+}
+
+.action-feedback {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.action-feedback.is-ok {
+  color: var(--accent);
+}
+
+.action-feedback:empty {
+  display: none;
+}
+
+/* Scaled live preview viewport */
+.preview-stage {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .preview-stage {
+    padding: 22px;
+  }
+}
+
+.preview-scaler {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Printable Sign Sheet (exact physical dimensions; scaled on screen, 1:1 print)
+   ========================================================================== */
+.sign-sheet {
+  position: relative;
+  transform-origin: top left;
+  box-shadow: var(--shadow-sheet);
+  background: #ffffff;
+  color: #111827;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sign-sheet.size-letter {
+  width: 8.5in;
+  height: 11in;
+}
+
+.sign-sheet.size-a4 {
+  width: 210mm;
+  height: 297mm;
+}
+
+.sign-sheet.size-half-letter {
+  width: 11in;
+  height: 8.5in;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.sign-sheet.size-half-letter .sign-card:first-child {
+  border-right: 1.5pt dashed #6b7280;
+}
+
+/* Single sign card inside a sheet */
+.sign-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9mm 9mm 7mm;
+  background: var(--sign-bg, #ffffff);
+  color: var(--sign-ink, #111827);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.size-half-letter .sign-card {
+  padding: 6mm 6.5mm 5mm;
+}
+
+/* Themes (all high contrast >= 7.5:1) */
+.theme-light {
+  --sign-bg: #ffffff;
+  --sign-ink: #111827;
+  --sign-muted: #374151;
+  --sign-footer: #4b5563;
+  --sign-border: #d1d5db;
+  --sign-accent: #111827;
+  --sign-tile-bg: #ffffff;
+  --sign-header-bg: transparent;
+  --sign-header-ink: #111827;
+  --sign-header-sub: #374151;
+  --sign-title-font: var(--font-sans);
+}
+
+.theme-cream {
+  --sign-bg: #fbf6ec;
+  --sign-ink: #1e1814;
+  --sign-muted: #3f342b;
+  --sign-footer: #4f4237;
+  --sign-border: #cbbca8;
+  --sign-accent: #6b4e3d;
+  --sign-tile-bg: #fffdf9;
+  --sign-header-bg: transparent;
+  --sign-header-ink: #1e1814;
+  --sign-header-sub: #3f342b;
+  --sign-title-font: var(--font-serif);
+}
+
+.theme-bold {
+  --sign-bg: #ffffff;
+  --sign-ink: #111827;
+  --sign-muted: #1f2937;
+  --sign-footer: #374151;
+  --sign-border: #cbd5d6;
+  --sign-accent: #0f3d3e;
+  --sign-tile-bg: #ffffff;
+  --sign-header-bg: #0f3d3e;
+  --sign-header-ink: #ffffff;
+  --sign-header-sub: #e6f4f1;
+  --sign-title-font: var(--font-sans);
+}
+
+/* Bold theme full-bleed band look */
+.theme-bold .sign-card {
+  padding: 0;
+}
+
+.theme-bold .sign-header {
+  background: var(--sign-header-bg);
+  color: var(--sign-header-ink);
+  padding: 8mm 9mm 7mm;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.size-half-letter.theme-bold .sign-header {
+  padding: 5.5mm 6mm 5mm;
+}
+
+.theme-bold .sign-body {
+  padding: 5.5mm 9mm 4mm;
+}
+
+.size-half-letter.theme-bold .sign-body {
+  padding: 4mm 6mm 3mm;
+}
+
+.theme-bold .sign-footer {
+  padding: 2.5mm 9mm 4.5mm;
+  border-top: 3mm solid #0f3d3e;
+}
+
+.size-half-letter.theme-bold .sign-footer {
+  padding: 2mm 6mm 3mm;
+  border-top-width: 2mm;
+}
+
+.theme-bold .sign-footer.is-hidden-band {
+  padding: 0;
+  height: 4mm;
+  background: #0f3d3e;
+  border-top: 0;
+}
+
+/* Cream theme inner border */
+.theme-cream .sign-card {
+  box-shadow: inset 0 0 0 1.2pt var(--sign-accent);
+}
+
+/* Header */
+.sign-header {
+  text-align: center;
+  padding-bottom: 4.5mm;
+  border-bottom: 1.5pt solid var(--sign-accent);
+  flex-shrink: 0;
+}
+
+.size-half-letter .sign-header {
+  padding-bottom: 3mm;
+}
+
+.sign-title {
+  margin: 0;
+  font-family: var(--sign-title-font);
+  font-size: 26pt;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--sign-header-ink);
+  word-wrap: break-word;
+}
+
+.size-half-letter .sign-title {
+  font-size: 18pt;
+}
+
+.sign-subtitle {
+  margin: 2mm 0 0;
+  font-size: 12.5pt;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--sign-header-sub);
+}
+
+.size-half-letter .sign-subtitle {
+  margin-top: 1.2mm;
+  font-size: 9pt;
+}
+
+/* Sign body */
+.sign-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4.5mm;
+  padding: 4.5mm 0;
+  min-height: 0;
+}
+
+.size-half-letter .sign-body {
+  gap: 3mm;
+  padding: 3mm 0;
+}
+
+.sign-empty {
+  text-align: center;
+  max-width: 120mm;
+  padding: 12mm 8mm;
+  border: 1.5pt dashed var(--sign-border);
+  border-radius: 3mm;
+  color: var(--sign-muted);
+  font-size: 12pt;
+}
+
+.size-half-letter .sign-empty {
+  font-size: 9pt;
+  padding: 6mm 4mm;
+}
+
+/* Tile grid — adaptive columns & QR sizing (always >= 48mm on full page) */
+.sign-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 4mm;
+}
+
+.size-half-letter .sign-grid {
+  gap: 2.6mm;
+}
+
+.sign-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 3mm 2.5mm;
+  background: var(--sign-tile-bg);
+  border: 1pt solid var(--sign-border);
+  border-radius: 2.5mm;
+  min-width: 0;
+}
+
+.size-half-letter .sign-tile {
+  padding: 2mm 1.8mm;
+  border-radius: 2mm;
+}
+
+/* Column widths on full page */
+.sign-grid[data-cols="1"] .sign-tile {
+  width: 104mm;
+  padding: 6mm;
+}
+
+.sign-grid[data-cols="2"] .sign-tile {
+  width: calc((100% - 4mm) / 2);
+}
+
+.sign-grid[data-cols="3"] .sign-tile {
+  width: calc((100% - 8mm) / 3);
+}
+
+.size-half-letter .sign-grid[data-cols="1"] .sign-tile {
+  width: 72mm;
+  padding: 4mm;
+}
+
+.size-half-letter .sign-grid[data-cols="2"] .sign-tile {
+  width: calc((100% - 2.6mm) / 2);
+}
+
+.size-half-letter .sign-grid[data-cols="3"] .sign-tile {
+  width: calc((100% - 5.2mm) / 3);
+}
+
+/* QR frame: always pure white background, sharp dark modules, quiet zone kept */
+.tile-qr-frame {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 1mm;
+  overflow: hidden;
+}
+
+.theme-cream .tile-qr-frame {
+  border: 0.75pt solid #d9cebc;
+}
+
+.tile-qr-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.tile-qr-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3mm;
+  background: #ffffff;
+}
+
+.size-half-letter .tile-qr-img {
+  padding: 2mm;
+}
+
+/* Full-page QR box widths: 74mm down to 48mm (all well above 38mm / 1.5in) */
+.sign-grid[data-qr-tier="xl"] .tile-qr-frame {
+  width: 74mm;
+  height: 74mm;
+}
+
+.sign-grid[data-qr-tier="lg"] .tile-qr-frame {
+  width: 64mm;
+  height: 64mm;
+}
+
+.sign-grid[data-qr-tier="md"] .tile-qr-frame {
+  width: 54mm;
+  height: 54mm;
+}
+
+.sign-grid[data-qr-tier="sm"] .tile-qr-frame {
+  width: 48mm;
+  height: 48mm;
+}
+
+/* Half-letter proportional QR widths */
+.size-half-letter .sign-grid[data-qr-tier="xl"] .tile-qr-frame {
+  width: 48mm;
+  height: 48mm;
+}
+
+.size-half-letter .sign-grid[data-qr-tier="lg"] .tile-qr-frame {
+  width: 41mm;
+  height: 41mm;
+}
+
+.size-half-letter .sign-grid[data-qr-tier="md"] .tile-qr-frame {
+  width: 34mm;
+  height: 34mm;
+}
+
+.size-half-letter .sign-grid[data-qr-tier="sm"] .tile-qr-frame {
+  width: 30mm;
+  height: 30mm;
+}
+
+.tile-label {
+  margin: 2mm 0 0;
+  font-size: 11.5pt;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--sign-accent);
+  word-break: break-word;
+}
+
+.theme-light .tile-label {
+  color: var(--sign-ink);
+}
+
+.sign-grid[data-qr-tier="sm"] .tile-label {
+  margin-top: 1.5mm;
+  font-size: 10.5pt;
+}
+
+.size-half-letter .tile-label {
+  margin-top: 1.3mm;
+  font-size: 8.2pt;
+}
+
+.size-half-letter .sign-grid[data-qr-tier="sm"] .tile-label {
+  font-size: 7.4pt;
+}
+
+.tile-handle {
+  margin: 0.8mm 0 0;
+  font-size: 8.8pt;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--sign-muted);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.sign-grid[data-qr-tier="sm"] .tile-handle {
+  font-size: 7.8pt;
+}
+
+.size-half-letter .tile-handle {
+  margin-top: 0.5mm;
+  font-size: 6.4pt;
+}
+
+.size-half-letter .sign-grid[data-qr-tier="sm"] .tile-handle {
+  font-size: 5.8pt;
+}
+
+/* Text-only Zelle banner (when no bank QR image uploaded) */
+.sign-zelle-banner {
+  width: 100%;
+  padding: 2.8mm 4.5mm;
+  border: 1.25pt solid var(--sign-accent);
+  border-radius: 2.5mm;
+  background: var(--sign-tile-bg);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.size-half-letter .sign-zelle-banner {
+  padding: 1.8mm 3mm;
+  border-radius: 2mm;
+}
+
+.zelle-banner-title {
+  margin: 0;
+  font-size: 10.5pt;
+  font-weight: 800;
+  color: var(--sign-accent);
+  letter-spacing: 0.01em;
+}
+
+.theme-light .zelle-banner-title {
+  color: var(--sign-ink);
+}
+
+.zelle-banner-handle {
+  margin: 0.6mm 0 0;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--sign-ink);
+  word-break: break-word;
+}
+
+.zelle-banner-note {
+  margin: 0.4mm 0 0;
+  font-size: 8pt;
+  color: var(--sign-muted);
+}
+
+.size-half-letter .zelle-banner-title {
+  font-size: 7.6pt;
+}
+
+.size-half-letter .zelle-banner-handle {
+  font-size: 8.2pt;
+}
+
+.size-half-letter .zelle-banner-note {
+  font-size: 6.2pt;
+}
+
+/* Sign footer */
+.sign-footer {
+  text-align: center;
+  font-size: 8pt;
+  font-weight: 500;
+  color: var(--sign-footer);
+  padding-top: 2mm;
+  flex-shrink: 0;
+}
+
+.size-half-letter .sign-footer {
+  font-size: 6.2pt;
+  padding-top: 1.2mm;
+}
+
+/* App footer */
+.app-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Static info pages (privacy.html, support.html) */
+.doc-main {
+  max-width: 720px;
+  margin: 28px auto 56px;
+  padding: 0 16px;
+}
+
+.doc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 600px) {
+  .doc-card {
+    padding: 36px 38px;
+  }
+}
+
+.doc-card h1 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.doc-card h2 {
+  margin: 26px 0 8px;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.doc-card p,
+.doc-card li {
+  color: var(--ink-primary);
+}
+
+.doc-card ul,
+.doc-card ol {
+  padding-left: 22px;
+}
+
+.doc-card li {
+  margin-bottom: 6px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Print CSS: ONLY the sign prints, strictly 1 page for Letter, A4, Half-Letter
+   ========================================================================== */
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: hidden !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  .app-header,
+  .form-panel,
+  .preview-toolbar,
+  .app-footer {
+    display: none !important;
+  }
+
+  .workspace,
+  .preview-panel,
+  .preview-stage,
+  .preview-scaler {
+    display: block !important;
+    position: static !important;
+    max-width: none !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .sign-sheet {
+    transform: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-after: avoid !important;
+    page-break-before: avoid !important;
+  }
+
+  /* 0.05in / 1mm safety margin prevents sub-pixel rounding from spilling onto page 2 */
+  .sign-sheet.size-letter {
+    width: 8.5in !important;
+    height: 10.95in !important;
+  }
+
+  .sign-sheet.size-a4 {
+    width: 210mm !important;
+    height: 296mm !important;
+  }
+
+  .sign-sheet.size-half-letter {
+    width: 11in !important;
+    height: 8.45in !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
