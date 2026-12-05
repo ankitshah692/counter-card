@@ -1,0 +1,22 @@
+{
+  "businessName": "Oak & Clover Market",
+  "subtitle": "Scan to pay. Thank you!",
+  "venmo": " @oakandclover ",
+  "cashApp": "$oakandclover",
+  "paypal": "oakandclover",
+  "zelle": "payments@oakandclover.example",
+  "otherPaymentLabel": "Square",
+  "otherPaymentUrl": "https://square.link/u/oakandclover",
+  "googleReviewUrl": "https://g.page/r/oakandclover/review",
+  "wifiSsid": "Oak\\Clover;Guest,Wi:Fi\"1",
+  "wifiPassword": "P@ss\\word;1,2:3\"!",
+  "wifiSecurity": "WPA",
+  "wifiHidden": true,
+  "extraLink1Label": "Instagram",
+  "extraLink1Url": "https://instagram.com/oakandclover",
+  "extraLink2Label": "Etsy Shop",
+  "extraLink2Url": "https://oakandclover.etsy.com",
+  "size": "letter",
+  "theme": "light",
+  "showFooter": true
+}
