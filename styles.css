@@ -1103,35 +1103,109 @@ a:hover {
   }
 
   /*
-   * Fit inside the printable area of every browser, not the raw paper size.
-   * iOS Safari ignores "@page { margin: 0 }" and adds its own ~0.6in margins
-   * (with URL/date header and footer), so a full 8.5in x 11in sheet was
-   * clipped on the right and pushed the footer onto page 2.
-   * We ask for 0.75in page margins (app.js keeps @page in sync) and zoom the
-   * sheet so it fits a 0.75in-margin box on every paper size. zoom (unlike
-   * transform) shrinks the layout box too, so nothing overflows the page.
-   * Smallest QR (48mm) prints at ~39mm, still above the 38mm / 1.5in floor.
+   * Print layout is fluid, not a fixed paper-size box. iOS Safari ignores
+   * @page size/margins and adds its own margins plus a URL/date header and
+   * footer, so any fixed 8.5in x 11in (or zoomed) sheet can overflow. Here the
+   * sheet takes the printable width the browser gives it (capped), its height
+   * is its content, and QR boxes shrink with their tile (38mm minimum on Letter/A4).
    */
-  .sign-sheet.size-letter {
-    width: 8.5in !important;
-    height: 11in !important;
-    zoom: 0.82; /* 7in x 9.02in, fits 8.5x11 minus 0.75in margins */
+  .sign-sheet,
+  .sign-sheet.size-letter,
+  .sign-sheet.size-a4,
+  .sign-sheet.size-half-letter {
+    width: 100% !important;
+    height: auto !important;
+    zoom: 1 !important;
     margin: 0 auto !important;
   }
 
+  .sign-sheet.size-letter,
   .sign-sheet.size-a4 {
-    width: 210mm !important;
-    height: 297mm !important;
-    zoom: 0.81; /* 170mm x 240.6mm, fits A4 minus 19mm margins */
-    margin: 0 auto !important;
+    max-width: 7in !important;
   }
 
   .sign-sheet.size-half-letter {
-    width: 11in !important;
-    height: 8.5in !important;
-    zoom: 0.82; /* 9.02in x 6.97in, fits 11x8.5 minus 0.75in margins */
-    margin: 0 auto !important;
+    max-width: 9.5in !important;
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
+  }
+
+  .sign-card {
+    height: auto !important;
+    justify-content: flex-start !important;
+    padding: 5mm 5mm 3mm !important;
+  }
+
+  .theme-bold .sign-card {
+    padding: 0 !important;
+  }
+
+  .sign-body {
+    flex: 0 0 auto !important;
+    gap: 3mm !important;
+    padding: 3mm 0;
+  }
+
+  .sign-grid {
+    gap: 3mm !important;
+  }
+
+  .sign-grid[data-cols="2"] .sign-tile {
+    width: calc((100% - 3mm) / 2) !important;
+  }
+
+  .sign-grid[data-cols="3"] .sign-tile {
+    width: calc((100% - 6mm) / 3) !important;
+  }
+
+  .sign-grid[data-cols="1"] .sign-tile {
+    width: 90mm !important;
+    max-width: 100% !important;
+  }
+
+  .sign-grid .tile-qr-frame {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Caps per tier keep every sign under ~8.8in tall (Letter/A4) and ~6.6in (half-letter),
+     so it fits even with 0.85in browser margins. 38mm = 1.5in scan floor. */
+  .sign-grid[data-qr-tier="xl"] .tile-qr-frame { max-width: 70mm; }
+  .sign-grid[data-qr-tier="lg"] .tile-qr-frame { max-width: 52mm; }
+  .sign-grid[data-qr-tier="md"] .tile-qr-frame { max-width: 42mm; }
+  .sign-grid[data-qr-tier="sm"] .tile-qr-frame { max-width: 38mm; }
+  .size-half-letter .sign-grid[data-qr-tier="xl"] .tile-qr-frame { max-width: 40mm; }
+  .size-half-letter .sign-grid[data-qr-tier="lg"] .tile-qr-frame { max-width: 32mm; }
+  .size-half-letter .sign-grid[data-qr-tier="md"] .tile-qr-frame { max-width: 26mm; }
+  .size-half-letter .sign-grid[data-qr-tier="sm"] .tile-qr-frame { max-width: 22mm; }
+
+  .sign-tile {
+    padding: 2mm 2mm !important;
+  }
+
+  .tile-label {
+    margin-top: 1.2mm !important;
+  }
+
+  .theme-bold .sign-header {
+    padding: 5mm 7mm 4.5mm !important;
+  }
+
+  .theme-bold .sign-body {
+    padding: 4mm 7mm 3mm !important;
+  }
+
+  .theme-bold .sign-footer {
+    padding: 2mm 7mm 3mm !important;
+    border-top-width: 2mm !important;
+  }
+
+  .sign-zelle-banner {
+    padding: 2mm 4mm !important;
+  }
+
+  .sign-footer {
+    padding-top: 2mm;
   }
 }

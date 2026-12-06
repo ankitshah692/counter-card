@@ -718,7 +718,7 @@
 
       // Keep @page CSS synchronized with selected paper size
       if (printPageStyle) {
-        printPageStyle.textContent = '@page { size: ' + spec.pageCss + '; margin: 0.75in; }';
+        printPageStyle.textContent = '@page { size: ' + spec.pageCss + '; margin: 0.5in; }';
       }
 
       previewMeta.textContent = spec.label + ' \u2022 1 page';
