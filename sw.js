@@ -1,7 +1,7 @@
 'use strict';
 
 // Bump this on EVERY change to any cached file, or visitors keep the old version.
-const CACHE_NAME = 'counter-card-v2';
+const CACHE_NAME = 'counter-card-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -55,16 +55,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Network first, so phones get updates right away; cache is the offline fallback.
+  const cacheKey = isBaseWithoutSlash ? INDEX_URL : url.href;
   event.respondWith(
-    caches.match(isBaseWithoutSlash ? INDEX_URL : url.href).then((cached) => {
-      if (cached) return cached;
-      // Not cached yet: try the network (same-origin app file only), then fall back.
-      return fetch(event.request).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match(INDEX_URL);
+    fetch(event.request, { cache: 'no-cache' })
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
         }
+        return response;
+      })
+      .catch(() => caches.match(cacheKey).then((cached) => {
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') return caches.match(INDEX_URL);
         return new Response('Offline', { status: 503, statusText: 'Offline' });
-      });
-    })
+      }))
   );
 });
