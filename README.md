@@ -1,5 +1,7 @@
 # Counter Card
 
+[![Tests](https://github.com/ankitshah692/counter-card/actions/workflows/test.yml/badge.svg)](https://github.com/ankitshah692/counter-card/actions/workflows/test.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A free, private, offline-capable web tool that builds **one tidy printable QR counter sign** for market-stall, craft-fair, and Etsy sellers, food trucks, and small shops.
 
 ## What it does
@@ -45,6 +47,8 @@ Dev-only dependencies for the QR verification check live in `tests/`:
 npm --prefix tests install
 node tests/qr-check.mjs
 ```
+
+The same check runs on every push and pull request through GitHub Actions (`.github/workflows/test.yml`).
 
 ## Vendored library
 
